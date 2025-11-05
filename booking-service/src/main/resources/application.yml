@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: booking-service
+  
+  datasource:
+    url: jdbc:h2:mem:booking_db
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+  
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8083
+  servlet:
+    context-path: /
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+
+jwt:
+  secret: "MIIEpAIBAAKCAQEA0Z3VS5JJcds3xfn6/azKspk0Y6vU3OWqVOVT3Aqxm7n0jKvL/ajQpczx8R7hNzXk6dVRnc3K8hW/w8hQ7sPp5vMtO1LczXvGzF3k7rM9O2NqR8sP9V2qW3L5mN6oP8vD7qK3N9pO5rV8sT6uW9xR7sV8tU9vV2wX3xY4yZ5zA6bB7cC8dD9eE0fF1gG2hH3iI4jJ5kK6lL7mM8nN9oO0pP1qQ2rR3sS4tT5uU6vV7wW8xX9yY0zA1bB2cC3dD4eE5fF6gG7hH8iI9jJ0kK1lL2mM3nN4oO5pP6qQ7rR8sS9tU0vV1wW2xX3yY4z"
+  expiration: 3600000
+
+logging:
+  level:
+    root: INFO
+    com.hotelbook: DEBUG
+    org.springframework.security: DEBUG
